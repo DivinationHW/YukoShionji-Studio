@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紫苑寺有子（アリス）TTS 全版本试听擂台</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131823;
+      --sub: #1a2130;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --green: #34d399;
+      --rose: #fb7185;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #162033 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 60px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 18px; border: 1px solid var(--border);
+      background: rgba(19, 24, 35, 0.92); backdrop-filter: blur(8px);
+      border-radius: 14px; position: sticky; top: 10px; z-index: 20;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .sub-title { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--sub); color: var(--text);
+      padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-blind-on { background: #7c3aed; border-color: #a78bfa; color: #fff; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; background: var(--sub); border: 1px solid var(--border);
+    }
+    .badge-gold { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.45); color: var(--gold); }
+    .badge-green { background: rgba(52, 211, 153, 0.13); border-color: rgba(52, 211, 153, 0.4); color: var(--green); }
+    .badge-accent { background: var(--accent-soft); border-color: rgba(56, 189, 248, 0.4); color: var(--accent); }
+    .badge-rose { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.4); color: var(--rose); }
+    .panel {
+      margin-top: 16px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .panel-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .ref-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; transition: 0.15s;
+    }
+    .ref-card.playing { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4); }
+    .ref-text { font-size: 12px; color: #cbd5e1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prompt-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .prompt-tab {
+      text-align: left; background: var(--sub); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; color: var(--text); transition: 0.15s;
+    }
+    .prompt-tab:hover { border-color: var(--accent); }
+    .prompt-tab.active { background: rgba(56, 189, 248, 0.13); border-color: var(--accent); }
+    .prompt-scene { font-size: 12px; font-weight: 700; }
+    .prompt-snippet { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .active-prompt-bar {
+      background: #0f141e; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border);
+      background: var(--sub); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .arena-list { display: flex; flex-direction: column; gap: 8px; }
+    .cand-row {
+      display: grid; grid-template-columns: 54px minmax(230px, 1.3fr) 235px minmax(240px, 1.4fr);
+      gap: 12px; align-items: center; padding: 10px 12px;
+      background: var(--sub); border: 1px solid var(--border); border-radius: 11px; transition: 0.15s;
+    }
+    .cand-row:hover { border-color: #3b4b6b; }
+    .cand-row.playing { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+    .rank-num {
+      font-size: 15px; font-weight: 800; text-align: center; padding: 6px 0;
+      border-radius: 8px; background: #101520; border: 1px solid var(--border);
+    }
+    .rank-top { color: var(--gold); border-color: rgba(251, 191, 36, 0.45); }
+    .cand-name { font-size: 13px; font-weight: 700; font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+    .cand-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; align-items: center; }
+    .play-ctrl { display: flex; align-items: center; gap: 8px; }
+    .play-btn {
+      min-width: 74px; justify-content: center; padding: 6px 10px; font-size: 12px;
+      border-radius: 8px; border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.14);
+      color: #fff; cursor: pointer; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .play-btn.active { background: #0284c7; }
+    .mini-bar { flex: 1; height: 6px; background: #0b0e14; border-radius: 99px; overflow: hidden; cursor: pointer; }
+    .mini-bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.08s linear; }
+    .metrics { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .metrics strong { color: var(--text); }
+    .asr-text { font-size: 11px; color: #94a3b8; }
+    .live-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+    textarea {
+      width: 100%; min-height: 76px; background: #0b0e14; border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 13px; resize: vertical;
+    }
+    .pk-models { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 8px; max-height: 220px; overflow-y: auto; }
+    .pk-item {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+    }
+    select, input[type="range"] {
+      background: #0b0e14; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 6px; font-size: 11px;
+    }
+    .pk-results { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+    .pk-res-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .pk-res-card.playing { border-color: var(--green); }
+    @media (max-width: 960px) {
+      .cand-row { grid-template-columns: 44px 1fr; }
+      .live-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>
+          <span>🎧 紫苑寺有子（アリス）TTS 全版本试听擂台</span>
+          <span class="badge badge-accent" id="gpuBadge">加载中…</span>
+        </h1>
+        <div class="sub-title" id="subSummary">原片 6 路黄金校准 + 178 条全景真声 RAG · 全版本同句秒切 · 盲测洗牌 · 48kHz 母带级实时 PK（空格播放/暂停 · ↑/↓ 切换）</div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="blindBtn" onclick="toggleBlind()">🙈 开启盲测模式</button>
+        <button class="btn" onclick="unloadGpu()">🧹 释放显存</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><span>🎙️ 原片真声基准锚点（小倉唯 6 路黄金参考干声）</span><span class="sub-title">先听原声再对比下方合成模型，听感差异最直观</span></div>
+      </div>
+      <div class="ref-grid" id="refGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><span>⚔️ 全世代历史与 V6.0 进化版本 · 同台词秒切横评</span></div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-fam="all">全部版本 (<span id="cntAll">40</span>)</button>
+          <button class="pill" data-fam="top10">🏆 Top 10</button>
+          <button class="pill" data-fam="v6_astral">✨ V6.0 Astral</button>
+          <button class="pill" data-fam="v5_crown">👑 V5.0 Crown</button>
+          <button class="pill" data-fam="v45_apex">⚡ V4.5 Apex</button>
+          <button class="pill" data-fam="v5dev_48k">🌊 48kHz LoRA</button>
+          <button class="pill" data-fam="sbv2">🎸 SBV2 44.1k</button>
+        </div>
+      </div>
+
+      <div class="prompt-tabs" id="promptTabs"></div>
+
+      <div class="active-prompt-bar">
+        <div>
+          <span class="badge badge-accent" id="activeSceneBadge">场景</span>
+          <span style="margin-left: 8px; font-weight: 600; font-size: 14px;" id="activePromptText"></span>
+        </div>
+        <div class="sub-title" id="playingStatus">未在播放</div>
+      </div>
+
+      <div class="arena-list" id="arenaList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title"><span>🧪 输入新台词 · 多模型同台实时合成 PK</span><span class="sub-title">由本机 GPU 双引擎实时推理</span></div>
+      </div>
+      <div class="live-grid">
+        <div>
+          <textarea id="liveText">真実はいつもひとつじゃない。でも、記憶のレコードは嘘をつかないよ、ナルミ。</textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn" id="gptDirectBtn" onclick="runGptDirect()">✨ AI 气口导演</button>
+              <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; cursor:pointer;">
+                <input type="checkbox" id="bo3Toggle" />
+                <span>⚡ 实时 Best-of-3 声纹优选</span>
+              </label>
+            </div>
+            <button class="btn btn-primary" id="pkRunBtn" onclick="runLivePk()">🚀 依次合成所选模型并对比</button>
+          </div>
+          <div id="gptDirectInfo" class="sub-title" style="margin-top:6px; display:none; padding:6px 10px; background:#0f141e; border:1px solid var(--border); border-radius:8px;"></div>
+          <div class="pk-models" id="pkModels"></div>
+        </div>
+        <div>
+          <div class="panel-title" style="font-size:13px; margin-bottom:8px;">实时生成对比带</div>
+          <div class="pk-results" id="pkResults">
+            <div class="sub-title" style="padding: 20px; text-align:center; border: 1px dashed var(--border); border-radius: 10px;">
+              勾选左侧模型并点击合成，将在本机 GPU 上依次出音并展示实时对比卡片。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <audio id="globalAudio"></audio>
+
+  <script>
+    let DATA = null;
+    let activeFile = null;
+    let activeFamily = 'all';
+    let blindMode = false;
+    let blindMap = {}; // candidate -> "盲测候选 #XX"
+    let blindOrder = [];
+    let currentKey = null; // e.g. "cand:..." | "ref:..." | "pk:..."
+    const audioEl = document.getElementById('globalAudio');
+    const fillTimers = new Map();
+
+    function playUrl(key, url, label) {
+      if (!url) return;
+      if (currentKey === key && !audioEl.paused) {
+        audioEl.pause();
+        renderPlayState();
+        return;
+      }
+      currentKey = key;
+      audioEl.src = url;
+      audioEl.play().catch(() => {});
+      document.getElementById('playingStatus').textContent = '正在播放：' + label;
+      renderPlayState();
+    }
+
+    audioEl.addEventListener('ended', () => {
+      currentKey = null;
+      document.getElementById('playingStatus').textContent = '播放完毕';
+      renderPlayState();
+    });
+    audioEl.addEventListener('pause', renderPlayState);
+    audioEl.addEventListener('play', renderPlayState);
+    audioEl.addEventListener('timeupdate', () => {
+      if (!currentKey || !audioEl.duration) return;
+      const pct = Math.min(100, (audioEl.currentTime / audioEl.duration) * 100);
+      document.querySelectorAll('[data-fill-key]').forEach(el => {
+        el.style.width = el.dataset.fillKey === currentKey ? pct + '%' : '0%';
+      });
+    });
+
+    function renderPlayState() {
+      const isPlaying = !audioEl.paused && !!currentKey;
+      document.querySelectorAll('[data-row-key]').forEach(el => {
+        const active = isPlaying && el.dataset.rowKey === currentKey;
+        el.classList.toggle('playing', active);
+      });
+      document.querySelectorAll('[data-btn-key]').forEach(btn => {
+        const active = isPlaying && btn.dataset.btnKey === currentKey;
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? '⏸ 暂停' : '▶ 试听';
+      });
+    }
+
+    function toggleBlind() {
+      blindMode = !blindMode;
+      const btn = document.getElementById('blindBtn');
+      btn.classList.toggle('btn-blind-on', blindMode);
+      btn.textContent = blindMode ? '👁️ 揭晓真实版本' : '🙈 开启盲测模式';
+      if (blindMode && DATA) {
+        const arr = DATA.candidates.map(c => c.candidate);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        blindOrder = arr;
+        blindMap = {};
+        arr.forEach((name, idx) => {
+          blindMap[name] = '盲测候选 #' + String(idx + 1).padStart(2, '0');
+        });
+      }
+      renderArenaList();
+    }
+
+    function renderRefs() {
+      const grid = document.getElementById('refGrid');
+      grid.innerHTML = DATA.golden_refs.map(r => {
+        const k = 'ref:' + r.ref_file;
+        return `
+          <div class="ref-card" data-row-key="${k}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span class="badge badge-gold">${r.style_label}</span>
+              <span class="sub-title">${r.duration.toFixed(1)}s · SNR ${r.snr_db}dB</span>
+            </div>
+            <div class="ref-text" title="${r.text}">${r.text}</div>
+            <div class="play-ctrl">
+              <button class="play-btn" data-btn-key="${k}" onclick="playUrl('${k}', '${r.audio_url}', '原片真声 · ${r.style_label}')">▶ 试听</button>
+              <div class="mini-bar"><div class="mini-bar-fill" data-fill-key="${k}"></div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPromptTabs() {
+      const tabs = document.getElementById('promptTabs');
+      tabs.innerHTML = DATA.prompts.map(p => `
+        <button class="prompt-tab ${p.file === activeFile ? 'active' : ''}" onclick="selectPrompt('${p.file}')">
+          <div class="prompt-scene">${p.scene}</div>
+          <div class="prompt-snippet">${p.text}</div>
+        </button>
+      `).join('');
+      const cur = DATA.prompts.find(p => p.file === activeFile);
+      if (cur) {
+        document.getElementById('activeSceneBadge').textContent = cur.scene;
+        document.getElementById('activePromptText').textContent = cur.text;
+      }
+    }
+
+    function selectPrompt(file) {
+      activeFile = file;
+      renderPromptTabs();
+      renderArenaList();
+    }
+
+    function getFilteredCandidates() {
+      let list = DATA.candidates.filter(c => {
+        if (activeFamily === 'all') return true;
+        if (activeFamily === 'top10') return c.rank <= 10;
+        if (activeFamily === 'v5dev_48k') return c.family === 'v5dev_48k';
+        if (activeFamily === 'sbv2') return c.family === 'sbv2';
+        return c.family === activeFamily;
+      });
+      if (blindMode) {
+        const pos = Object.fromEntries(blindOrder.map((n, i) => [n, i]));
+        list = [...list].sort((a, b) => (pos[a.candidate] ?? 999) - (pos[b.candidate] ?? 999));
+      }
+      return list;
+    }
+
+    function renderArenaList() {
+      const wrap = document.getElementById('arenaList');
+      const list = getFilteredCandidates();
+      wrap.innerHTML = list.map(c => {
+        const item = c.items.find(it => it.file === activeFile);
+        if (!item) return '';
+        const k = 'cand:' + c.candidate + ':' + activeFile;
+        const displayTitle = blindMode ? blindMap[c.candidate] : c.candidate;
+        const rankText = blindMode ? '??' : ('#' + c.rank);
+        const topCls = !blindMode && c.rank <= 3 ? 'rank-top' : '';
+        const srBadge = c.sample_rate >= 48000
+          ? `<span class="badge badge-gold">${c.sample_rate}Hz 母带</span>`
+          : `<span class="badge">${c.sample_rate}Hz</span>`;
+        const hfText = (c.sample_rate >= 48000 && typeof c.avg_hf_ratio_db === 'number' && c.avg_hf_ratio_db > -80)
+          ? ` · 空气感 <strong>${c.avg_hf_ratio_db.toFixed(1)}dB</strong>`
+          : '';
+        const simText = blindMode
+          ? '<span>盲测隐藏中</span>'
+          : `本句声纹 <strong>${item.speaker_sim.toFixed(4)}</strong>（均 ${c.avg_speaker_sim.toFixed(4)}）· 读音CER <strong>${item.kana_cer.toFixed(4)}</strong> · 字符CER ${item.cer.toFixed(4)}${hfText}`;
+        const archBadge = blindMode
+          ? '<span class="badge">盲测模式</span>'
+          : `<span class="badge badge-accent">${c.arch}</span>${srBadge}${c.clipping_count === 0 ? '<span class="badge badge-green">0削波</span>' : `<span class="badge badge-rose">削波 ${c.clipping_count}</span>`}${item.bo3_source ? `<span class="badge badge-gold">Bo3: ${item.bo3_source}</span>` : ''}`;
+
+        return `
+          <div class="cand-row" data-row-key="${k}" data-url="${item.audio_url}" data-label="${displayTitle}">
+            <div class="rank-num ${topCls}">${rankText}</div>
+            <div>
+              <div class="cand-name">${displayTitle}</div>
+              <div class="cand-meta">${archBadge}</div>
+            </div>
+            <div class="play-ctrl">
+              <button class="play-btn" data-btn-key="${k}" onclick="playUrl('${k}', '${item.audio_url}', '${displayTitle}')">▶ 试听</button>
+              <div class="mini-bar"><div class="mini-bar-fill" data-fill-key="${k}"></div></div>
+              <span class="sub-title" style="min-width:34px; text-align:right;">${item.duration_sec.toFixed(1)}s</span>
+            </div>
+            <div class="metrics">
+              <div>${simText}</div>
+              <div class="asr-text" title="${item.whisper_asr}">ASR: ${item.whisper_asr || '—'}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderPlayState();
+    }
+
+    function renderLiveModels() {
+      const wrap = document.getElementById('pkModels');
+      const models = DATA.tts_status.models || [];
+      wrap.innerHTML = models.map((m, idx) => {
+        const defaultChecked = idx === 0 || idx === 1 || idx === 3 || m.name.includes('e26_s1500');
+        const opts = (m.styles || ['Auto_Director']).map(s => `<option value="${s}">${s}</option>`).join('');
+        return `
+          <div class="pk-item">
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+              <input type="checkbox" class="pk-chk" value="${m.id}" ${defaultChecked ? 'checked' : ''} />
+              <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${m.name}">${m.name}</span>
+              <span class="badge">${m.engine || 'sbv2'}</span>
+            </label>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span class="sub-title">${m.version}</span>
+              <select id="pk_style_${m.id}">${opts}</select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let directedExplicitRefWav = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatApiError(data, fallback) {
+      const detail = data?.detail;
+      if (typeof detail === 'string' && detail.trim()) return detail;
+      if (Array.isArray(detail)) {
+        const parts = detail.map((item) => {
+          if (typeof item === 'string') return item;
+          if (item && typeof item === 'object') {
+            const loc = Array.isArray(item.loc) ? item.loc.slice(1).join('.') : '';
+            const msg = item.msg || JSON.stringify(item);
+            return loc ? `${loc}: ${msg}` : msg;
+          }
+          return String(item);
+        }).filter(Boolean);
+        if (parts.length) return parts.join('；');
+      }
+      if (detail && typeof detail === 'object') {
+        return detail.message || JSON.stringify(detail);
+      }
+      return fallback;
+    }
+
+    async function readJsonSafe(resp) {
+      const raw = await resp.text();
+      if (!raw) return {};
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return { detail: raw.slice(0, 300) };
+      }
+    }
+
+    async function runGptDirect() {
+      const txtEl = document.getElementById('liveText');
+      const txt = txtEl.value.trim();
+      if (!txt) return;
+      const btn = document.getElementById('gptDirectBtn');
+      const info = document.getElementById('gptDirectInfo');
+      btn.disabled = true;
+      btn.textContent = '⏳ AI 导演编排中…';
+      try {
+        const resp = await fetch('/api/gpt-direct', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: txt, style: 'Neutral' }),
+        });
+        const data = await readJsonSafe(resp);
+        if (!resp.ok) throw new Error(formatApiError(data, `HTTP ${resp.status} 调用失败`));
+        txtEl.value = data.directed_text;
+        directedExplicitRefWav = data.selected_ref?.wav || null;
+        info.style.display = 'block';
+        info.innerHTML = `🎬 <strong>AI 导演选定主参考：</strong><code>${escapeHtml(data.selected_ref.wav)}</code> · <span class="badge badge-gold">${escapeHtml(data.selected_ref.style_zh)}</span> · "${escapeHtml(data.selected_ref.ref_text)}"`;
+      } catch (err) {
+        info.style.display = 'block';
+        info.innerHTML = `<span style="color:var(--rose);">云端导演暂不可用：${escapeHtml(err?.message || String(err))}（可直接使用本地 RAG-178）</span>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AI 气口导演';
+      }
+    }
+
+    async function runLivePk() {
+      const txt = document.getElementById('liveText').value.trim();
+      if (!txt) return;
+      const bestOf = document.getElementById('bo3Toggle')?.checked ? 3 : 1;
+      const checked = Array.from(document.querySelectorAll('.pk-chk:checked')).map(el => ({
+        id: el.value,
+        style: document.getElementById('pk_style_' + el.value)?.value || null,
+      }));
+      if (!checked.length) {
+        alert('请至少勾选 1 个要对比的模型');
+        return;
+      }
+      const btn = document.getElementById('pkRunBtn');
+      const resBox = document.getElementById('pkResults');
+      btn.disabled = true;
+      btn.textContent = bestOf > 1 ? '⏳ Best-of-3 优选中…' : '⏳ 正在合成中…';
+      resBox.innerHTML = '';
+
+      for (const item of checked) {
+        const card = document.createElement('div');
+        card.className = 'pk-res-card';
+        card.innerHTML = `<div class="sub-title">正在排队合成模型 ${item.id} (${item.style})…</div>`;
+        resBox.appendChild(card);
+        try {
+          const resp = await fetch('/api/synthesize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: txt,
+              model_id: item.id,
+              style: item.style,
+              best_of: bestOf,
+              explicit_ref_wav: directedExplicitRefWav,
+            }),
+          });
+          const data = await readJsonSafe(resp);
+          if (!resp.ok) throw new Error(formatApiError(data, `HTTP ${resp.status} 合成失败`));
+          const k = 'pk:' + data.id;
+          card.setAttribute('data-row-key', k);
+          const srTag = data.sample_rate >= 48000
+            ? `<span class="badge badge-gold">${data.sample_rate}Hz BWE</span>`
+            : `<span class="badge">${data.sample_rate}Hz</span>`;
+          const bestBo3Sim = (data.bo3_scores || []).reduce((mx, s) => (typeof s.speaker_sim === 'number' && s.speaker_sim > mx ? s.speaker_sim : mx), 0);
+          const bo3Tag = data.best_of_used > 1
+            ? `<span class="badge badge-accent">Bo${data.best_of_used} 优选${bestBo3Sim > 0 ? ' · 声纹 ' + bestBo3Sim.toFixed(4) : ''}</span>`
+            : '';
+          const refHtml = data.matched_ref
+            ? `<div class="asr-text">🎬 参考 <code>${data.matched_ref.wav}</code> [${data.matched_ref.style_zh || data.matched_ref.emotion}] · "${data.matched_ref.ref_text}"</div>`
+            : '';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-weight:700; font-size:13px;">${data.model_name}</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <span class="badge badge-accent">${data.style}</span>
+                <span class="badge badge-green">${data.duration_sec.toFixed(2)}s · ${data.infer_ms}ms</span>
+                ${srTag}
+                ${bo3Tag}
+              </div>
+            </div>
+            ${refHtml}
+            <div class="play-ctrl">
+              <button class="play-btn" data-btn-key="${k}" onclick="playUrl('${k}', '${data.audio_url}', '${data.model_name}')">▶ 试听</button>
+              <div class="mini-bar"><div class="mini-bar-fill" data-fill-key="${k}"></div></div>
+              <a class="btn" style="padding:4px 9px;" href="${data.audio_url}" download="${data.filename}">WAV</a>
+            </div>
+          `;
+        } catch (err) {
+          card.innerHTML = `<div style="color:var(--rose); font-size:12px;">合成失败：${escapeHtml(err?.message || String(err))}</div>`;
+        }
+      }
+      btn.disabled = false;
+      btn.textContent = '🚀 依次合成所选模型并对比';
+      refreshGpuBadge();
+    }
+
+    async function unloadGpu() {
+      await fetch('/api/unload', { method: 'POST' });
+      refreshGpuBadge();
+    }
+
+    async function refreshGpuBadge() {
+      const r = await fetch('/api/data');
+      const d = await r.json();
+      const st = d.tts_status;
+      document.getElementById('gpuBadge').textContent = st.worker_alive
+        ? `GPU 驻留: ${st.active_engine?.toUpperCase()} (${st.worker_gpu || 'GPU'})`
+        : '本机 GPU 待命 (空闲 0 显存)';
+    }
+
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const pill = e.target.closest('.pill');
+      if (!pill) return;
+      activeFamily = pill.dataset.fam;
+      document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === pill));
+      renderArenaList();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const rows = Array.from(document.querySelectorAll('.cand-row'));
+      if (!rows.length) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (currentKey && !audioEl.paused) {
+          audioEl.pause();
+        } else if (currentKey) {
+          audioEl.play().catch(() => {});
+        } else {
+          const r = rows[0];
+          playUrl(r.dataset.rowKey, r.dataset.url, r.dataset.label);
+        }
+      } else if (e.code === 'ArrowDown' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        const curIdx = rows.findIndex(r => r.dataset.rowKey === currentKey);
+        const nextIdx = e.code === 'ArrowDown'
+          ? (curIdx < 0 ? 0 : Math.min(rows.length - 1, curIdx + 1))
+          : (curIdx <= 0 ? 0 : curIdx - 1);
+        const r = rows[nextIdx];
+        r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        playUrl(r.dataset.rowKey, r.dataset.url, r.dataset.label);
+      }
+    });
+
+    async function boot() {
+      const resp = await fetch('/api/data');
+      DATA = await resp.json();
+      document.getElementById('cntAll').textContent = DATA.candidates.length;
+      activeFile = DATA.prompts[0]?.file || null;
+      const st = DATA.tts_status;
+      document.getElementById('gpuBadge').textContent = st.worker_alive
+        ? `GPU 驻留: ${st.active_engine?.toUpperCase()} (${st.worker_gpu || 'GPU'})`
+        : `本机 GPU 待命 · ${st.models.length} 个在线模型就绪`;
+      renderRefs();
+      renderPromptTabs();
+      renderArenaList();
+      renderLiveModels();
+    }
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>YukoShionji</AssemblyName>
+    <RootNamespace>YukoShionji.Launcher</RootNamespace>
+    <Version>3.0.0</Version>
+    <Product>YukoShionji Studio</Product>
+    <Company>YukoShionji</Company>
+    <Description>YukoShionji · 本地日语角色声学数据集与 Style-Bert-VITS2 试音工作站</Description>
+  </PropertyGroup>
+</Project>

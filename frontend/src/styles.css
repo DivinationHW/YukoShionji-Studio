@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   YukoShionji v4.0 — Nocturne Acoustic Studio (统一精简暗夜声学工坊规范)
+   自适应 Deep Dark / Warm Daylight 双色温，零双套风格分支
+   ========================================================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --font-sans: "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-ja: "Yu Gothic UI", "Meiryo", "Hiragino Kaku Gothic ProN", "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+
+  --bg-void: #0a0c12;
+  --bg-panel: #11141d;
+  --bg-elevated: #171b27;
+  --bg-sunken: #0d1018;
+  --bg-hover: #202636;
+
+  --border: rgba(255, 255, 255, 0.065);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --row-alt: rgba(255, 255, 255, 0.022);
+
+  --text: #eceef6;
+  --text-secondary: #9aa3ba;
+  --text-muted: #67708a;
+
+  --accent: #9d7cd8;
+  --accent-hover: #b296e9;
+  --on-accent: #100c1a;
+  --accent-ink: #cbb6f7;
+  --accent-soft: rgba(157, 124, 216, 0.15);
+  --accent-border: rgba(157, 124, 216, 0.35);
+
+  --keep: #3ecf8e;
+  --on-keep: #061c12;
+  --keep-soft: rgba(62, 207, 142, 0.14);
+  --keep-border: rgba(62, 207, 142, 0.34);
+
+  --crimson: #e05263;
+  --crimson-soft: rgba(224, 82, 99, 0.15);
+  --crimson-border: rgba(224, 82, 99, 0.35);
+
+  --amber: #f0b45b;
+  --amber-soft: rgba(240, 180, 91, 0.14);
+  --amber-border: rgba(240, 180, 91, 0.34);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #f4f3ef;
+  --bg-panel: #ffffff;
+  --bg-elevated: #f8f7f4;
+  --bg-sunken: #efeee9;
+  --bg-hover: #e6e4dc;
+
+  --border: rgba(28, 25, 42, 0.08);
+  --border-strong: rgba(28, 25, 42, 0.16);
+  --row-alt: rgba(28, 25, 42, 0.024);
+
+  --text: #1c1a26;
+  --text-secondary: #595469;
+  --text-muted: #888298;
+
+  --accent: #6e4dad;
+  --accent-hover: #5c3d98;
+  --on-accent: #ffffff;
+  --accent-ink: #533392;
+  --accent-soft: rgba(110, 77, 173, 0.10);
+  --accent-border: rgba(110, 77, 173, 0.28);
+
+  --keep: #1b7f52;
+  --on-keep: #ffffff;
+  --keep-soft: rgba(27, 127, 82, 0.10);
+  --keep-border: rgba(27, 127, 82, 0.28);
+
+  --crimson: #c6394b;
+  --crimson-soft: rgba(198, 57, 75, 0.09);
+  --crimson-border: rgba(198, 57, 75, 0.28);
+
+  --amber: #a86814;
+  --amber-soft: rgba(168, 104, 20, 0.10);
+  --amber-border: rgba(168, 104, 20, 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-color: var(--border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-void);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-ja {
+  font-family: var(--font-ja);
+}
+
+.font-mono,
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background: var(--bg-sunken);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.studio-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.studio-subpanel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.s-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text);
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  white-space: nowrap;
+}
+
+.s-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.s-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.s-btn-sm {
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.s-btn-xs {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.s-btn-icon {
+  padding: 0;
+  width: 30px;
+  height: 30px;
+}
+
+.s-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+.s-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.s-btn-secondary {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+.s-btn-secondary:hover:not(:disabled) {
+  background: rgba(157, 124, 216, 0.24);
+}
+
+.s-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+.s-btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.s-btn-keep {
+  background: var(--keep-soft);
+  color: var(--keep);
+  border-color: var(--keep-border);
+}
+
+.s-btn-crimson {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border-color: var(--crimson-border);
+}
+
+.s-btn-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: var(--amber-border);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.45;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.pill-accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.pill-keep {
+  background: var(--keep-soft);
+  color: var(--keep);
+  border-color: var(--keep-border);
+}
+
+.pill-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: var(--amber-border);
+}
+
+.pill-crimson {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border-color: var(--crimson-border);
+}
+
+.kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}

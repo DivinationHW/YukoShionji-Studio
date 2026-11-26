@@ -1,0 +1,30 @@
+# Python 3.11 / Windows x64. ONNX + CTranslate2: CUDA 12 / cuDNN 9.
+--find-links vendor/wheels
+# Reproducible dependency-only faster-whisper derivative; see vendor/wheels/provenance.json.
+# Upstream package/assets/license bytes unchanged; avoids unconditional CPU ORT reinstall.
+# GPU wheel replaces (must not coexist with) the CPU onnxruntime distribution.
+onnxruntime-gpu==1.24.4
+nvidia-cuda-runtime-cu12==12.9.79; sys_platform == 'win32'
+nvidia-cufft-cu12==11.4.1.4; sys_platform == 'win32'
+nvidia-nvjitlink-cu12==12.9.86; sys_platform == 'win32'
+sympy==1.14.0
+mpmath==1.3.0
+kaldi-native-fbank==1.22.4
+faster-whisper==1.2.1+yuko.cuda.1
+ctranslate2==4.8.3
+huggingface-hub==0.36.2
+nvidia-cublas-cu12==12.9.2.10; sys_platform == 'win32'
+nvidia-cudnn-cu12==9.27.0.42; sys_platform == 'win32'
+# Resolved transitive model extras (baseline numpy==2.2.6 / httpx owned by parent).
+nvidia-cuda-nvrtc-cu12==12.9.86; sys_platform == 'win32'
+av==18.1.0
+tokenizers==0.23.3
+tqdm==4.70.1
+PyYAML==6.0.3
+filelock==4.2.4
+fsspec==2026.9.0
+flatbuffers==25.12.19
+protobuf==7.36.2
+requests==2.34.2
+charset-normalizer==3.5.2
+urllib3==2.8.0

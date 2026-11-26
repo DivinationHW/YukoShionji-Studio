@@ -1,0 +1,42 @@
+{
+  "builder": "scripts/build_gpu_whisper_wheel.py",
+  "distribution": "faster-whisper",
+  "license": "MIT; original LICENSE bytes preserved",
+  "license_byte_identical": true,
+  "local_version": "1.2.1+yuko.cuda.1",
+  "package_files_byte_identical": true,
+  "package_files_sha256": {
+    "faster_whisper/__init__.py": "5396c3a025a7b0cf81246fcd680c0bb7e384e2e587cc2e18f9518cef4c26d56c",
+    "faster_whisper/assets/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "faster_whisper/assets/silero_vad_v6.onnx": "4cbf549b8326f60f80f2536d9eefeb450a9abe83365a098031c89719f1be17d2",
+    "faster_whisper/audio.py": "60a1d8638f718cbf6d245aed3e5a5aa61c1f822a0b0fe9b48a7c928d47c23909",
+    "faster_whisper/feature_extractor.py": "e403966dbc592a53695eea2aea24fa60bab50ef6755e0076b311f907be7a397c",
+    "faster_whisper/tokenizer.py": "614a96b6a9660096e4f4e9fbe8860cd75ad250dce8e85a847998a3d6d48165d2",
+    "faster_whisper/transcribe.py": "5d5ffb00018561d3d529b2c72e1d9f5fff055bea725f3cccc7c6c67f5cc8ffe4",
+    "faster_whisper/utils.py": "5b36ceb9d0fd3961de8cfb144bd82f9a4ef3151b2e5958405a11efb4f3ac4f82",
+    "faster_whisper/vad.py": "37a9c774aefdd3162d936b896c8dcf5571b2ed938d65bffecfd631770049a18d",
+    "faster_whisper/version.py": "70ee45276562706d9787f105fb3010417fa9621fe6a9e2fad01a209f3044d9c5"
+  },
+  "patch": {
+    "Requires-Dist": {
+      "after": "onnxruntime-gpu==1.24.4",
+      "before": "onnxruntime<2,>=1.14"
+    },
+    "Version": {
+      "after": "1.2.1+yuko.cuda.1",
+      "before": "1.2.1"
+    }
+  },
+  "reproducibility": "sorted ZIP_STORED entries; timestamp 2020-01-01; fixed permissions; no host/date metadata",
+  "runtime_dunder_version": "1.2.1",
+  "runtime_dunder_version_note": "Package source is deliberately byte-identical; importlib.metadata reports the declared derivative distribution version.",
+  "schema_version": 1,
+  "upstream_filename": "faster_whisper-1.2.1-py3-none-any.whl",
+  "upstream_record_verified": true,
+  "upstream_sha256": "79a66ad50688c0b794dd501dc340a736992a6342f7f95e5811be60b5224a26a7",
+  "upstream_source": "https://pypi.org/project/faster-whisper/1.2.1/#files",
+  "upstream_version": "1.2.1",
+  "wheel_filename": "faster_whisper-1.2.1+yuko.cuda.1-py3-none-any.whl",
+  "wheel_sha256": "64f0991c6bd5f345f493a040f07d2fffc1b4e86be037f3766426361b637efdde",
+  "wheel_size_bytes": 1386929
+}

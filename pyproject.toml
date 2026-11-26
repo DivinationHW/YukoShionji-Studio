@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yukoshionji-studio"
+version = "4.0.0"
+description = "YukoShionji · 整集时间轴 EDL 日语角色声学数据集与 Style-Bert-VITS2 工作站"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.14",
+    "uvicorn==0.34.3",
+    "pydantic==2.11.7",
+    "numpy==2.2.6",
+    "soundfile==0.13.1",
+    "httpx==0.28.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.testclient",
+]
