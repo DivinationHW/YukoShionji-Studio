@@ -38,7 +38,8 @@
 ## 🔗 关联资源（全平台正式入口）
 
 - **💻 GitHub 开源工坊与训练套件**：https://github.com/DivinationHW/YukoShionji-Studio
-- **🤗 在线免费试玩 Space（CPU 双引擎 + 有声小说剧场 + 进化试听馆）**：https://huggingface.co/spaces/DivinationHW/YukoShionji-Voice-Studio
+- **🚀 免费 GPU 在线实时合成 (Google Colab T4)**：[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DivinationHW/YukoShionji-Studio/blob/main/notebooks/YukoShionji_V6_Inference_Colab.ipynb)
+- **🤗 在线声学试听馆 & 第一人称有声小说剧场（0 等待秒播）**：https://huggingface.co/spaces/DivinationHW/YukoShionji-Voice-Studio
 - **📦 模型权重仓库（V6.0 Soup + 48kHz BWE + RAG-178 + SBV2）**：https://huggingface.co/DivinationHW/YukoShionji-TTS-v6
 - **🎙️ 非商业研究数据集（446 条 48kHz 三层标注语料）**：https://huggingface.co/datasets/DivinationHW/YukoShionji-Dataset-48k
 - **📖 硬核技术复盘专栏**：[docs/technical-report.md](docs/technical-report.md) · [系统架构说明](docs/architecture.md) · [云端训练与评估备忘](docs/tts-training-memory.md)
