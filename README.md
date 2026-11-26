@@ -9,6 +9,10 @@
 <h1>YukoShionji Studio</h1>
 
 <p>
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a>
+</p>
+
+<p>
   <strong>整集时间轴 EDL 日语角色声学数据集工坊 · V6.0 Astral Symphony 高保真 TTS 全栈套件</strong><br />
   <em>"It's the only NEET thing to do." — 紫苑寺有子（アリス / CV: 小倉唯）工程标杆验证</em>
 </p>
